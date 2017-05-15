@@ -17,7 +17,7 @@ RelationUnit describes a single unit in the context of a relation.
 - does nothing if unit has already entered it's scope for the relation
 - otherwise, sets the initial relation settings for the unit
 - special handling for subordinates
-- EnterScope updates the relationscopes collection
+- EnterScope updates the `relationscopes` collection
 - LeaveScope does the opposite
 - A relation can't become Dead until all units have departed their relations
 
@@ -47,6 +47,39 @@ every application in the relation.
 
 If the relation is container scoped, there's a scope between each
 principal-subordinate pair in a relation.
+
+# Relation Hooks
+
+# *-relation-joined
+
+Fires whenever a new remote unit enters the relation. Only fired once
+per remote unit.
+
+Driven by watching the `relationscopes` collection.
+
+# *-relation-changed
+
+Fired once after each `-relation-joined` and then every time a unit in
+the relation scopes writes new relation settings.
+
+Driven by watching the `settings` collection for updates relevant to
+the relation (using prefix match).
+
+# *-relation-departed
+
+Fired when the a remote unit is known to be leaving a relation. Once
+it has fired there will be no more `-relation-changed` hooks fired due
+to that remote unit.
+
+Driven by watching the `relationscopes` collection.
+
+# *-relation-broken
+
+Fired when the relation is no longer valid. At this point it is known
+that there are no more valid remote units. It is run after
+`-relation-departed` has been run for every remote unit.
+
+It is fired even if there were never any remote units.
 
 # Cross Model Relations
 
